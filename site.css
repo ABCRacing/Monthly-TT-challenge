@@ -186,3 +186,7 @@ h1 { font-family: var(--font-timing); font-size: clamp(1.45rem, 3.25vw, 2.7rem);
 .join-status{margin:14px 0 0;color:#a7b9cc!important}
 @media(max-width:800px){.join-layout{grid-template-columns:1fr}.nav-inner{flex-wrap:wrap;gap:10px}.nav-links{width:100%;justify-content:space-between}.nav-link{text-align:center;flex:1;white-space:normal}}
 @media(max-width:360px){.nav-link{padding:8px 5px;font-size:10px}}
+
+/* Website feedback links remain readable against dark backgrounds. */
+.feedback-footer-link { color: #5ff0e2; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.feedback-footer-link:focus-visible { outline: 2px solid #5ff0e2; outline-offset: 3px; }
