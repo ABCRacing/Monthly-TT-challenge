@@ -1,0 +1,53 @@
+{
+  "track": "Guaporé",
+  "variant": "Guapore",
+  "car": "Ginetta G55 GT3",
+  "month": "November",
+  "year": 2026,
+  "results": [
+    {
+      "position": 7,
+      "name": "Ieuan Rees",
+      "laptime": "1:06.434",
+      "sector1": "24.063",
+      "sector2": "22.551",
+      "sector3": "19.820",
+      "timestamp": "26-11-27 21:43",
+      "pb_during_challenge": true,
+      "pb_status": "PB set during this Monthly TT"
+    },
+    {
+      "position": 8,
+      "name": "Chris Rees",
+      "laptime": "1:06.601",
+      "sector1": "24.099",
+      "sector2": "22.659",
+      "sector3": "19.843",
+      "timestamp": "26-11-20 21:59",
+      "pb_during_challenge": true,
+      "pb_status": "PB set during this Monthly TT"
+    },
+    {
+      "position": 20,
+      "name": "Neil Bywater",
+      "laptime": "1:07.859",
+      "sector1": "24.406",
+      "sector2": "23.160",
+      "sector3": "20.293",
+      "timestamp": "26-11-29 14:32",
+      "pb_during_challenge": true,
+      "pb_status": "PB set during this Monthly TT"
+    },
+    {
+      "position": 48,
+      "name": "Steve Jackson",
+      "laptime": "1:14.119",
+      "sector1": "26.940",
+      "sector2": "25.020",
+      "sector3": "22.159",
+      "timestamp": "26-11-01 15:34",
+      "pb_during_challenge": true,
+      "pb_status": "PB set during this Monthly TT"
+    }
+  ]
+}
