@@ -14,5 +14,21 @@
     "PBSetDuringChallenge": true,
     "PBStatus": "PB set during this Monthly TT",
     "PBWarning": ""
+  },
+  {
+    "Position": "13",
+    "Name": "patte3000",
+    "SteamID": "76561198156749104",
+    "LapTime": "56.339",
+    "Sector1": "24.359",
+    "Sector2": "18.540",
+    "Sector3": "13.440",
+    "Gap": "+1.600",
+    "Car": "MINI Cooper JCW",
+    "Date": "26-12-04 15:21",
+    "Flags": "W|-|C|D",
+    "PBSetDuringChallenge": true,
+    "PBStatus": "PB set during this Monthly TT",
+    "PBWarning": ""
   }
 ]
