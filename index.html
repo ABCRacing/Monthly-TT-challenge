@@ -19,7 +19,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/abc-racing-driver.png">
   <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
 </head>
 <body data-page="current">
   <a class="skip-link" href="#main">Skip to results</a>
@@ -31,35 +30,40 @@
   </nav>
   <header class="page-hero">
     <div class="hero-content">
-      <span class="eyebrow" id="challenge-month">MONTHLY TIME TRIAL</span>
-      <h1>THE CLOCK DOESN'T LIE.</h1>
-      <p class="hero-challenge" id="challenge-car">Loading challenge…</p>
-      <p class="hero-category" id="challenge-category" hidden></p>
-      <p class="hero-meta" id="challenge-track">Automobilista 2 · ABC Racing</p>
+      <!-- BEGIN GENERATED CURRENT HERO -->
+      <span class="eyebrow" id="challenge-month">DECEMBER 2026 · MONTHLY TT</span>
+      <h1>THE CLOCK DOESN&#39;T LIE.</h1>
+      <p class="hero-challenge" id="challenge-car">MINI Cooper JCW</p>
+      <p class="hero-category" id="challenge-category">AMS2 vehicle category: Mini JCW UK</p>
+      <p class="hero-meta" id="challenge-track">Interlagos · Historic Outer · Automobilista 2</p>
+<!-- END GENERATED CURRENT HERO -->
     </div>
   </header>
   <main class="page-main" id="main">
     <div class="content">
       <p class="legend">ABC Racing is a free monthly Automobilista 2 (AMS2) time trial competition for drivers of all abilities. Set your best lap in the month's car and track combination whenever it suits you, compare lap and sector times, and <a class="feedback-footer-link" href="join.html">join the grid with your Steam account</a>.</p>
       <p class="legend">ABC Racing has recorded monthly time trial results dating back to May 2025. Explore completed challenges, final standings and sector times in the <a class="feedback-footer-link" href="archive.html">results archive</a>. New drivers are welcome to join the existing competition at any time.</p>
+      <!-- BEGIN GENERATED CURRENT RESULTS -->
       <div class="status-bar"><span class="status-group"><span class="status-dot" aria-hidden="true"></span>Automated Steam leaderboard updates</span><span>Times are personal bests, not live timing</span></div>
-      <p class="error-message" id="error-message" role="alert"></p>
+      <p class="hero-meta">Last published leaderboard change: <time id="leaderboard-published" datetime="2026-12-04T21:17:32Z">4 Dec 2026, 21:17 GMT</time> (UK time). Updates are published when results change.</p>
       <section class="stats" aria-label="Challenge statistics">
-        <div class="stat"><span class="stat-label">Fastest ABC lap</span><div class="stat-value" id="leader-lap">—</div><p class="stat-note" id="leader-name">Waiting for results</p></div>
-        <div class="stat"><span class="stat-label">Gap between P1 &amp; P2</span><div class="stat-value accent" id="first-gap">—</div><p class="stat-note">ABC Racing standings</p></div>
-        <div class="stat"><span class="stat-label">Competitors</span><div class="stat-value" id="driver-count">—</div><p class="stat-note">Published ABC results</p></div>
+        <div class="stat"><span class="stat-label">Fastest ABC lap</span><div class="stat-value" id="leader-lap">55.760</div><p class="stat-note" id="leader-name">Chris Rees</p></div>
+        <div class="stat"><span class="stat-label">Gap between P1 &amp; P2</span><div class="stat-value accent" id="first-gap">+0.579s</div><p class="stat-note">ABC Racing standings</p></div>
+        <div class="stat"><span class="stat-label">Drivers with recorded times</span><div class="stat-value" id="driver-count">2</div><p class="stat-note">Published ABC results (may include earlier PBs)</p></div>
+        <div class="stat"><span class="stat-label">Registered drivers</span><div class="stat-value" id="registered-count">6</div><p class="stat-note">Approved competition registrations</p></div>
       </section>
       <section class="panel" aria-labelledby="results-heading">
         <div class="panel-heading"><h2 id="results-heading">Championship leaderboard</h2><small>Fastest sectors highlighted in purple</small></div>
-        <div id="desktop-standings" class="desktop-table-wrap" aria-label="Detailed leaderboard table"></div>
-        <div id="mobile-standings" class="mobile-leaderboard" aria-label="Tap a driver to view sectors"></div>
+        <div id="desktop-standings" class="desktop-table-wrap" aria-label="Detailed leaderboard table"><table class="timing-table"><thead><tr><th scope="col">Pos</th><th scope="col">Driver</th><th scope="col" class="num">Best lap</th><th scope="col" class="num">S1</th><th scope="col" class="num">S2</th><th scope="col" class="num">S3</th><th scope="col" class="num">ABC gap</th><th scope="col" class="num">Steam gap</th></tr></thead><tbody>
+<tr><td class="rank">01</td><td><span class="driver-name">Chris Rees</span></td><td class="lap num">55.760</td><td class="num sector-best">24.279</td><td class="num sector-best">18.119</td><td class="num sector-best">13.362</td><td class="num abc-leader">LEADER</td><td class="num steam-gap">+1.021</td></tr>
+<tr><td class="rank">02</td><td><span class="driver-name">patte3000</span></td><td class="lap num">56.339</td><td class="num">24.359</td><td class="num">18.540</td><td class="num">13.440</td><td class="num">+0.579s</td><td class="num steam-gap">+1.600</td></tr>
+</tbody></table></div>
+        <div id="mobile-standings" class="mobile-leaderboard" aria-label="Tap a driver to view sectors"><details class="driver-card" open><summary><span class="rank-bubble">01</span><span class="driver-summary-name"><strong>Chris Rees</strong><small>P1 · ABC leader</small></span><span class="driver-summary-time"><strong>55.760</strong><small>View sectors <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></small></span></summary><div class="driver-details"><div class="sector-grid"><div class="sector-box best"><span>SECTOR 1</span><strong>24.279</strong><em>Fastest</em></div><div class="sector-box best"><span>SECTOR 2</span><strong>18.119</strong><em>Fastest</em></div><div class="sector-box best"><span>SECTOR 3</span><strong>13.362</strong><em>Fastest</em></div></div><div class="driver-extra"><div><span>Lap recorded</span><strong>4 Dec, 21:13</strong></div><div><span>PB status</span><strong class="text-accent">Monthly PB confirmed</strong></div><div><span>ABC gap</span><strong>Leader</strong></div><div><span>Steam leader gap</span><strong>+1.021</strong></div></div></div></details>
+<details class="driver-card"><summary><span class="rank-bubble">02</span><span class="driver-summary-name"><strong>patte3000</strong><small>+0.579s behind P1</small></span><span class="driver-summary-time"><strong>56.339</strong><small>View sectors <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></small></span></summary><div class="driver-details"><div class="sector-grid"><div class="sector-box"><span>SECTOR 1</span><strong>24.359</strong></div><div class="sector-box"><span>SECTOR 2</span><strong>18.540</strong></div><div class="sector-box"><span>SECTOR 3</span><strong>13.440</strong></div></div><div class="driver-extra"><div><span>Lap recorded</span><strong>4 Dec, 15:21</strong></div><div><span>PB status</span><strong class="text-accent">Monthly PB confirmed</strong></div><div><span>ABC gap</span><strong>+0.579s</strong></div><div><span>Steam leader gap</span><strong>+1.600</strong></div></div></div></details></div>
         <p class="legend" id="pb-note" hidden>* This driver set their personal best outside the current Monthly TT.</p>
       </section>
-      <section id="battle-panel" class="battle" aria-label="Battle for first place" hidden>
-        <div class="battle-driver" id="battle-first"></div>
-        <div><div class="battle-label">P1 vs P2 · GAP</div><div class="battle-gap" id="battle-gap"></div></div>
-        <div class="battle-driver" id="battle-second"></div>
-      </section>
+      <section id="battle-panel" class="battle" aria-label="Battle for first place"><div class="battle-driver" id="battle-first">P1 · Chris Rees</div><div><div class="battle-label">P1 vs P2 · GAP</div><div class="battle-gap" id="battle-gap">+0.579s</div></div><div class="battle-driver" id="battle-second">P2 · patte3000</div></section>
+<!-- END GENERATED CURRENT RESULTS -->
       <p class="legend">ABC gap measures the difference from first place in this challenge. Steam gap is the difference from the top time on the Steam leaderboard.</p>
       <section class="panel community-safety" aria-labelledby="feedback-heading">
         <div class="panel-heading"><h2 id="feedback-heading">Help improve ABC Racing</h2></div>
