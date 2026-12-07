@@ -79,6 +79,12 @@ async function loadCurrent() {
     if(!Array.isArray(data))throw Error('Unexpected leaderboard data format.');
     $('challenge-month').textContent=`${String(challenge.month||'').toUpperCase()} ${challenge.year||''} · MONTHLY TT`;
     $('challenge-car').textContent=challenge.car||'Current challenge';
+    const category=$('challenge-category');
+    if(category){
+      const name=typeof challenge.category==='string'?challenge.category.trim():'';
+      category.textContent=name?`AMS2 vehicle category: ${name}`:'';
+      category.hidden=!name;
+    }
     $('challenge-track').textContent=[challenge.track,challenge.variant,'Automobilista 2'].filter(Boolean).join(' · ');
     renderStandings(normaliseCurrent(data,challenge),{showSteam:true});
   }catch(err){console.error(err);showError('The leaderboard is temporarily unavailable. Please refresh the page.');}

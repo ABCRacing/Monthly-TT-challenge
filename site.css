@@ -190,3 +190,6 @@ h1 { font-family: var(--font-timing); font-size: clamp(1.45rem, 3.25vw, 2.7rem);
 /* Website feedback links remain readable against dark backgrounds. */
 .feedback-footer-link { color: #5ff0e2; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .feedback-footer-link:focus-visible { outline: 2px solid #5ff0e2; outline-offset: 3px; }
+
+/* Show the exact in-game vehicle category alongside the selected car. */
+.hero-category { color: var(--accent); font-size: 14px; line-height: 1.5; font-weight: 700; margin: 0 0 5px; overflow-wrap: anywhere; }
