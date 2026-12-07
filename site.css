@@ -193,3 +193,6 @@ h1 { font-family: var(--font-timing); font-size: clamp(1.45rem, 3.25vw, 2.7rem);
 
 /* Show the exact in-game vehicle category alongside the selected car. */
 .hero-category { color: var(--accent); font-size: 14px; line-height: 1.5; font-weight: 700; margin: 0 0 5px; overflow-wrap: anywhere; }
+
+/* Permanent archive links are visible to visitors and search engines. */
+.archive-month-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:10px 24px; padding-left:20px; line-height:1.6; font-size:14px; }
