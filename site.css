@@ -216,3 +216,11 @@ body[data-page="current"] .stats { grid-template-columns:repeat(4,minmax(0,1fr))
 .about-time-table { overflow-x:auto; }
 .about-time-table table { min-width:440px; }
 @media(max-width:640px) { .about-section .draw-stages { grid-template-columns:repeat(2,minmax(0,1fr)); } .about-section p,.about-section ol { font-size:14px; } }
+
+/* Keep support navigation legible on narrow screens and freshness below standings. */
+.leaderboard-freshness { margin:16px 0 0; color:var(--muted); font-size:12px; line-height:1.6; }
+.leaderboard-freshness p { margin:3px 0; }
+.leaderboard-freshness strong { color:#c5d5e3; font-weight:700; }
+.support-links { margin-top:12px; }
+@media(max-width:1000px){ .nav-inner{flex-wrap:wrap;gap:10px} .nav-links{width:100%;justify-content:space-between} .nav-link{text-align:center;flex:1;white-space:normal} }
+@media(max-width:520px){ .nav-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px} .nav-link{grid-column:span 2;padding:8px 5px;line-height:1.35} .nav-link:nth-last-child(-n+2){grid-column:span 3} }
