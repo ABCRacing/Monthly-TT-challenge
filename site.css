@@ -224,3 +224,7 @@ body[data-page="current"] .stats { grid-template-columns:repeat(4,minmax(0,1fr))
 .support-links { margin-top:12px; }
 @media(max-width:1000px){ .nav-inner{flex-wrap:wrap;gap:10px} .nav-links{width:100%;justify-content:space-between} .nav-link{text-align:center;flex:1;white-space:normal} }
 @media(max-width:520px){ .nav-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px} .nav-link{grid-column:span 2;padding:8px 5px;line-height:1.35} .nav-link:nth-last-child(-n+2){grid-column:span 3} }
+
+/* Lifetime statistics: keep figures legible on the About page. */
+.about-section .lifetime-grid { margin:12px 0 18px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.lifetime-grid .lifetime-history { font-size:clamp(18px,3vw,28px); }
