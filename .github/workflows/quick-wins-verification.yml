@@ -1,0 +1,43 @@
+name: Quick wins isolated verification
+on:
+  push:
+    branches: [feature/abc-quick-wins-verification-20261209]
+permissions:
+  contents: read
+concurrency:
+  group: abc-quick-wins-verification
+  cancel-in-progress: true
+jobs:
+  hosting-clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check current GitHub Pages HTTP clock (read only)
+        run: |
+          node <<'NODE'
+          const assert=require('node:assert/strict');
+          (async()=>{
+            for(const suffix of ['', 'index.html']){
+              const url='https://abcracing.github.io/Monthly-TT-challenge/'+suffix+'?abc-clock='+Date.now();
+              const start=Date.now();
+              const r=await fetch(url,{method:'HEAD',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+              const elapsed=Date.now()-start,stamp=r.headers.get('date'),age=r.headers.get('age');
+              console.log({status:r.status,elapsed,stamp,age});
+              assert.ok(r.ok&&stamp&&Number.isFinite(Date.parse(stamp)));
+              assert.equal(new Date(Date.parse(stamp)).toUTCString(),stamp);
+              assert.ok(Math.abs(Date.now()-Date.parse(stamp))<=90000);
+              assert.ok(age===null||(/^\d+$/.test(age)&&Number(age)<=2));
+            }
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
+  browser-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test-only browser harness
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Verify exact candidate homepage with emulated clocks
+        run: node tests/quick-wins-browser.cjs
