@@ -43,3 +43,5 @@ jobs:
           npx playwright install --with-deps chromium firefox webkit
       - name: Verify exact candidate homepage with emulated clocks
         run: node tests/quick-wins-browser.cjs
+      - name: Read-only production-origin browser transport check
+        run: node tests/quick-wins-live-clock.cjs
