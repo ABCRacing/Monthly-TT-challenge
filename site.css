@@ -49,7 +49,7 @@ h1 { font-family: var(--font-timing); font-size: clamp(1.45rem, 3.25vw, 2.7rem);
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px; }
 .stat { min-width: 0; background: #152336eb; border: 1px solid #33475d; border-radius: 14px; padding: 20px 22px; box-shadow: 0 14px 30px #0002; }
 .stat-label { display: block; color: var(--muted); font-size: 12px; letter-spacing: .04em; font-weight: 700; margin-bottom: 10px; }
-.stat-value { font: 700 clamp(1.25rem, 3vw, 1.85rem) var(--font-body); letter-spacing: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-value { font: 700 clamp(1.25rem, 3vw, 1.85rem) var(--font-body); letter-spacing: normal; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; }
 .stat-value.accent { color: var(--accent); }
 .stat-note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
 .panel { border-radius: 18px; background: #101c2df0; border: 1px solid #33445b; padding: 24px; box-shadow: 0 20px 45px #0004; }
