@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   hosting-clock:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
       - name: Check current GitHub Pages HTTP clock (read only)
@@ -31,10 +31,12 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
   browser-fixtures:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install test-only browser harness
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
