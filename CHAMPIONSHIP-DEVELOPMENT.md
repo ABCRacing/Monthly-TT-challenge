@@ -21,7 +21,7 @@ Publish one coherent JSON snapshot at data/championship-2027.json after a succes
 
 ## Release gates
 
-Owner approval is required for points scale, pre-existing PB eligibility, annual tie-breaks, minimum competitor requirements, disqualifications and cancelled-round handling. The preview uses round(100/sqrt(position)) with a minimum of one and shared standings ranks for tied totals, explicitly NOT official policy.
+Owner approved the F1 Grand Prix finishing-position points on 14 December 2026: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1 for ABC P1–P10; zero thereafter. No bonus points. Maximum counting score: 250; maximum raw score: 300. Owner approval is still required for pre-existing PB eligibility, annual tie-breaks, minimum competitor requirements, disqualifications and cancelled-round handling. Shared ranks remain a preview convention pending tie-break approval.
 
 Before going live: connect and test the publisher, persist verified stable driver identities at finalisation, test January start/rollover and Steam reset/outage, test on actual desktop/mobile browsers, review approved scoring and tie logic, add navigation outside generated blocks and verify deployment. No production deployment has been made by this branch.
 
