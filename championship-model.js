@@ -1,5 +1,5 @@
-// ABC-047/048. Preview formula only; do not enable official publication before approval.
-export function championship(snapshot, points) {
+// ABC-047/048. Owner-approved F1 top-ten points, 14 December 2026.
+export function championship(snapshot, points = championshipPoints) {
   if (!snapshot || snapshot.season !== 2027 || !Array.isArray(snapshot.rounds)) throw Error("Invalid season snapshot");
   const seen = new Set(), drivers = new Map();
   let provisional = 0, finalised = 0;
@@ -31,4 +31,7 @@ export function championship(snapshot, points) {
   rows.forEach((r,i)=>{r.rank=i&&r.projected===rows[i-1].projected?rows[i-1].rank:i+1;});
   return {rows,finalised,provisional};
 }
-export function previewPoints(position){return Math.max(1,Math.round(100/Math.sqrt(position)));}
+export function championshipPoints(position){
+  if (!Number.isSafeInteger(position) || position < 1) throw Error('Invalid finishing position');
+  return [25,18,15,12,10,8,6,4,2,1][position-1] ?? 0;
+}
