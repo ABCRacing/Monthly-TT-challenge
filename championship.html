@@ -37,15 +37,15 @@
 <p id="status" class="champ-status" role="status" aria-live="polite">Official season starts 1 January 2027. No official points are published by this preview.</p>
 <div class="champ-scroll" tabindex="0" role="region" aria-label="Championship table; scroll horizontally for monthly results">
 <table class="champ-table"><thead><tr><th scope="col">Pos</th><th scope="col">Driver</th><th scope="col">Projected</th><th scope="col">Confirmed</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th><th scope="col">Dropped</th></tr></thead><tbody id="rows"></tbody></table>
-</div><p class="champ-note">* Provisional round. Crossed-out points are outside the current best ten. A dash means no result. Preview scoring: 100 / square root of finishing position, rounded, minimum 1; not approved for official use. Tied totals share a preview position pending official tie-break rules.</p>
+</div><p class="champ-note">* Provisional round. Crossed-out points are outside the current best ten. A dash means no result. Monthly points: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1 for ABC positions 1–10; 11th onwards score zero. Tied totals share a preview position pending official tie-break rules.</p>
 </section></div></main>
 <script type="module">
-import {championship,previewPoints} from './championship-model.js';
+import {championship,championshipPoints} from './championship-model.js';
 const el=id=>document.getElementById(id);
 let mode='feed', reversed=false, generation=0, previous=null;
 const empty={season:2027,rounds:[]};
 function render(snapshot,message){
- const {rows,finalised}=championship(snapshot,previewPoints);
+ const {rows,finalised}=championship(snapshot,championshipPoints);
  el('rounds').textContent=finalised+' / 12';el('drivers').textContent=rows.length;
  const body=el('rows');body.replaceChildren();
  const cell=(tr,text,cls,title)=>{const td=document.createElement('td');td.textContent=text;if(cls)td.className=cls;if(title)td.title=title;tr.append(td);return td;};
@@ -70,7 +70,7 @@ async function refresh(){
  if(mode!=='feed'||request!==generation)return;
  if(typeof snapshot.checkedAt!=='string'||!Number.isFinite(Date.parse(snapshot.checkedAt)))throw Error('Missing source timestamp');
  if(previous&&Date.parse(snapshot.checkedAt)<Date.parse(previous.checkedAt))throw Error('Older snapshot');
- render(snapshot,'Development feed · source checked '+new Date(snapshot.checkedAt).toLocaleString('en-GB',{timeZone:'Europe/London'})+' UK time · scoring not approved');
+ render(snapshot,'Development feed · source checked '+new Date(snapshot.checkedAt).toLocaleString('en-GB',{timeZone:'Europe/London'})+' UK time · F1 top-ten points');
  previous=snapshot;
  }catch(e){if(mode!=='feed'||request!==generation)return;
  render(previous||empty,previous?'Data feed unavailable. Showing last valid snapshot; results may be stale.':'Official championship data feed not connected. No official points available.');}
