@@ -1,0 +1,46 @@
+/* Championship preview — existing ABC Racing design tokens */
+.champ-hero{min-height:320px;border-bottom:1px solid var(--line)}
+.champ-hero-content{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.champ-hero h1{font-size:clamp(1.8rem,4.2vw,3.35rem);max-width:19ch}
+.champ-launch,.champ-demo{display:inline-flex;align-items:center;gap:9px;border:1px solid #2be0d355;background:#0c2630;color:var(--accent);padding:9px 13px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.09em}
+.champ-year{font:800 clamp(3rem,8vw,7rem)/.9 var(--font-timing);letter-spacing:-.06em;color:var(--text);text-align:right;text-shadow:0 6px 24px #0008}
+.champ-year span{display:block;margin-top:13px;font:700 12px var(--font-body);letter-spacing:.28em;color:var(--accent)}
+.champ-content{display:grid;gap:22px}.champ-stats{margin:0}.champ-stats .stat{border-top:2px solid var(--accent)}
+.champ-stats .stat-value{font-family:var(--font-timing);color:var(--accent);text-align:left}
+.champ-intro{color:var(--muted);font-size:14px;line-height:1.65;max-width:85ch}
+.champ-panel h2,.champ-rules-grid h2,.champ-callout h2{margin-top:6px}
+.champ-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.champ-podium-card{display:flex;align-items:center;gap:12px;min-width:0;padding:16px 13px;border:1px solid var(--line);border-top:3px solid var(--podium);border-radius:12px;background:linear-gradient(115deg,#253448,#152336)}
+.champ-p1{--podium:var(--gold)}.champ-p2{--podium:var(--silver)}.champ-p3{--podium:var(--bronze)}
+.champ-podium-rank{font:800 1.35rem var(--font-timing);color:var(--podium)}
+.champ-podium-label{display:block;color:var(--muted);font-size:9px;letter-spacing:.05em;margin-bottom:5px}
+.champ-podium-card strong{font-size:13px;overflow-wrap:anywhere}
+.champ-podium-score{margin-left:auto;text-align:right;font:700 1.25rem var(--font-timing);color:var(--podium)}
+.champ-podium-score small{display:block;font:700 9px var(--font-body);margin-top:3px;letter-spacing:.1em}
+.champ-scroll-hint{font-size:12px;color:var(--muted);margin:0 0 8px}
+.champ-table-wrap{overflow-x:auto;max-width:100%;border-radius:10px;outline-offset:3px}
+.champ-table-wrap:focus-visible{outline:2px solid var(--accent)}
+.champ-table{width:100%;min-width:1050px;border-collapse:separate;border-spacing:0 5px;font-variant-numeric:tabular-nums}
+.champ-table th,.champ-table td{text-align:right;padding:11px 8px;white-space:nowrap;font-size:12px}
+.champ-table thead th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.champ-table tbody th,.champ-table tbody td{background:#1a2b40;border-top:1px solid #31445a;border-bottom:1px solid #31445a}
+.champ-table .rank{font-family:var(--font-timing);font-weight:700}
+.champ-table tr:nth-child(1) .rank{color:var(--gold)}.champ-table tr:nth-child(2) .rank{color:var(--silver)}.champ-table tr:nth-child(3) .rank{color:var(--bronze)}
+.champ-table .champ-driver{text-align:left;position:sticky;left:0;z-index:1;background:#1a2b40;box-shadow:3px 0 4px #0002}
+.champ-table thead .champ-driver{background:var(--panel-deep)}
+.champ-table .champ-points{color:var(--accent);font-weight:800}.champ-table .champ-jan{color:var(--gold)}.champ-table .champ-empty{color:#8b9eb3}
+.champ-rules-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.champ-rule-list{padding-left:21px;margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+.champ-rule-list li{padding:0 0 12px 5px}.champ-rule-list li::marker{font-weight:800;color:var(--accent)}.champ-rule-list strong{color:var(--text)}
+.champ-score-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.champ-score-table th,.champ-score-table td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+.champ-score-table thead th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.champ-score-table td{position:relative;text-align:right;min-width:95px;width:66%;isolation:isolate}
+.champ-score-table td strong{position:relative;color:var(--text)}
+.champ-score-bar{position:absolute;z-index:-1;left:4px;top:5px;bottom:5px;width:calc(var(--score)*.78);border-radius:4px;background:#2be0d328;border-left:2px solid var(--accent)}
+.champ-score-table tbody tr:first-child .champ-score-bar{background:#e7bf6730;border-color:var(--gold)}
+.champ-callout{display:flex;justify-content:space-between;align-items:center;gap:20px}.champ-callout p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.champ-cta{display:inline-flex;gap:12px;align-items:center;white-space:nowrap;background:var(--accent);color:var(--bg);font-weight:800;text-decoration:none;padding:12px 18px;border-radius:8px}
+.champ-cta:hover{filter:brightness(1.1)}
+@media(max-width:900px){.champ-podium{grid-template-columns:1fr}.champ-rules-grid{grid-template-columns:1fr}.champ-podium-card{padding:12px 16px}}
+@media(max-width:640px){.champ-year{display:none}.champ-hero{min-height:250px}.champ-content{gap:15px}.champ-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.champ-stats .stat{padding:12px 9px}.champ-stats .stat-label{font-size:9px;overflow-wrap:anywhere}.champ-stats .stat-note{font-size:10px}.champ-stats .stat-value{font-size:1.4rem}.champ-callout{align-items:flex-start;flex-direction:column}.champ-podium{gap:7px}}
