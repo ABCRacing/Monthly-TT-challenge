@@ -1,0 +1,34 @@
+// ABC-047/048. Preview formula only; do not enable official publication before approval.
+export function championship(snapshot, points) {
+  if (!snapshot || snapshot.season !== 2027 || !Array.isArray(snapshot.rounds)) throw Error("Invalid season snapshot");
+  const seen = new Set(), drivers = new Map();
+  let provisional = 0, finalised = 0;
+  for (const round of snapshot.rounds) {
+    if (!Number.isInteger(round.month) || round.month < 1 || round.month > 12 || seen.has(round.month)) throw Error("Invalid or duplicate round");
+    seen.add(round.month);
+    if (!["final","provisional"].includes(round.status) || !Array.isArray(round.results)) throw Error("Invalid round status");
+    if (round.status === "provisional") provisional++; else finalised++;
+    if (provisional > 1) throw Error("Multiple provisional rounds");
+    const ids = new Set();
+    for (const result of round.results) {
+      const {driverId, name, position} = result;
+      if (typeof driverId !== "string" || !driverId.trim() || ids.has(driverId) || typeof name !== "string" || !name.trim() || !Number.isSafeInteger(position) || position < 1 || position > round.results.length) throw Error("Invalid or duplicate driver result");
+      ids.add(driverId);
+      const score = points(position);
+      if (!Number.isSafeInteger(score) || score < 0) throw Error("Invalid points");
+      const row = drivers.get(driverId) || {driverId,name,latestMonth:0,rounds:[]};
+      if (round.month >= row.latestMonth) {row.name=name;row.latestMonth=round.month;}
+      row.rounds.push({month:round.month,status:round.status,position,score});
+      drivers.set(driverId,row);
+    }
+  }
+  const sorted=xs=>[...xs].sort((a,b)=>b.score-a.score||a.month-b.month);
+  const total=xs=>xs.slice(0,10).reduce((sum,r)=>sum+r.score,0);
+  const rows=[...drivers.values()].map(d=>{
+    const all=sorted(d.rounds), finals=sorted(all.filter(r=>r.status==="final"));
+    return {...d,confirmed:total(finals),projected:total(all),discarded:all.slice(10).reduce((sum,r)=>sum+r.score,0),countedMonths:all.slice(0,10).map(r=>r.month),discardedMonths:all.slice(10).map(r=>r.month)};
+  }).sort((a,b)=>b.projected-a.projected||a.name.localeCompare(b.name)||a.driverId.localeCompare(b.driverId));
+  rows.forEach((r,i)=>{r.rank=i&&r.projected===rows[i-1].projected?rows[i-1].rank:i+1;});
+  return {rows,finalised,provisional};
+}
+export function previewPoints(position){return Math.max(1,Math.round(100/Math.sqrt(position)));}
