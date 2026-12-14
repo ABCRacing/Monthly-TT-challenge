@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2027 Championship development preview | ABC Racing</title>
+<link rel="icon" href="assets/abc-racing-driver.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.champ-controls{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.champ-controls button{font:inherit;color:inherit;background:#152537;border:1px solid #61718a;border-radius:.4rem;padding:.65rem 1rem;cursor:pointer}
+.champ-scroll{overflow:auto;max-width:100%;margin-top:1rem}
+.champ-table{min-width:1040px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.champ-table td,.champ-table th{padding:.7rem .55rem;text-align:right;white-space:nowrap;border-bottom:1px solid #344154}
+.champ-table th:nth-child(2),.champ-table td:nth-child(2){text-align:left}
+.champ-table th:nth-child(2),.champ-table td:nth-child(2){position:sticky;left:0;background:#101d2b;z-index:1}
+.champ-open{color:#f4c66b}.champ-dropped{text-decoration:line-through;color:#aab4c3}.champ-projected{font-weight:800;color:#f4c66b}.champ-final{font-weight:700}
+.champ-note{max-width:85ch;line-height:1.6}.champ-status{padding:.75rem 0;line-height:1.5}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to championship</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
+<a class="brand" href="index.html"><img class="brand-mark" src="assets/abc-racing-driver.png" width="48" height="48" alt=""><span class="brand-name"><strong>ABC RACING</strong><small>MONTHLY TIME TRIAL</small></span></a>
+<div class="nav-links"><a class="nav-link" href="index.html">Current challenge</a><a class="nav-link" href="archive.html">Results archive</a><a class="nav-link" aria-current="page" href="championship.html">Championship</a></div>
+</div></nav>
+<header class="page-hero"><div class="hero-content"><span class="eyebrow">2027 · ANNUAL CHAMPIONSHIP</span><h1>THE ROAD TO THE TITLE.</h1><p class="hero-meta">12 rounds · Best 10 count · Development preview</p></div></header>
+<main class="page-main" id="main"><div class="content">
+<section class="stats" aria-label="Championship summary">
+<div class="stat"><span class="stat-label">Rounds finalised</span><div class="stat-value" id="rounds">0 / 12</div></div>
+<div class="stat"><span class="stat-label">Drivers with results</span><div class="stat-value" id="drivers">0</div></div>
+<div class="stat"><span class="stat-label">Counting rounds</span><div class="stat-value">10 / 12</div></div>
+</section>
+<section class="panel" aria-labelledby="standings"><div class="panel-heading"><h2 id="standings">2027 championship standings</h2><small>Development preview — no official scores</small></div>
+<p class="champ-note">Confirmed points use only finalised rounds. Projected points include the open round and may change when the leaderboard changes. The best ten scores count; two lowest results can be discarded once enough rounds have been completed.</p>
+<div class="champ-controls"><button id="real" type="button">Check data feed</button><button id="demo" type="button">Show fictional January example</button><button id="swap" type="button" hidden>Simulate lead change</button></div>
+<p id="status" class="champ-status" role="status" aria-live="polite">Official season starts 1 January 2027. No official points are published by this preview.</p>
+<div class="champ-scroll" tabindex="0" role="region" aria-label="Championship table; scroll horizontally for monthly results">
+<table class="champ-table"><thead><tr><th scope="col">Pos</th><th scope="col">Driver</th><th scope="col">Projected</th><th scope="col">Confirmed</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th><th scope="col">Dropped</th></tr></thead><tbody id="rows"></tbody></table>
+</div><p class="champ-note">* Provisional round. Crossed-out points are outside the current best ten. A dash means no result. Preview scoring: 100 / square root of finishing position, rounded, minimum 1; not approved for official use. Tied totals share a preview position pending official tie-break rules.</p>
+</section></div></main>
+<script type="module">
+import {championship,previewPoints} from './championship-model.js';
+const el=id=>document.getElementById(id);
+let mode='feed', reversed=false, generation=0, previous=null;
+const empty={season:2027,rounds:[]};
+function render(snapshot,message){
+ const {rows,finalised}=championship(snapshot,previewPoints);
+ el('rounds').textContent=finalised+' / 12';el('drivers').textContent=rows.length;
+ const body=el('rows');body.replaceChildren();
+ const cell=(tr,text,cls,title)=>{const td=document.createElement('td');td.textContent=text;if(cls)td.className=cls;if(title)td.title=title;tr.append(td);return td;};
+ if(!rows.length){const tr=document.createElement('tr');const td=cell(tr,'No championship results available.');td.colSpan=17;body.append(tr);}
+ for(const r of rows){const tr=document.createElement('tr');cell(tr,r.rank);cell(tr,r.name);cell(tr,r.projected,'champ-projected');cell(tr,r.confirmed,'champ-final');
+ for(let m=1;m<=12;m++){const result=r.rounds.find(x=>x.month===m);const dropped=r.discardedMonths.includes(m);
+ cell(tr,result?result.score+(result.status==='provisional'?'*':''):'—',result?[dropped?'champ-dropped':'',result.status==='provisional'?'champ-open':''].join(' '):'',result?(dropped?'Discarded; ':'')+result.status+' · P'+result.position:'No result');}
+ cell(tr,r.discarded);body.append(tr);}
+ el('status').textContent=message;
+}
+function demo(){mode='demo';generation++;el('swap').hidden=false;
+ const names=['Demo Driver A','Demo Driver B','Demo Driver C','Demo Driver D'];
+ const order=reversed?[1,0,2,3]:[0,1,2,3];
+ render({season:2027,rounds:[{month:1,status:'provisional',results:order.map((i,j)=>({driverId:'demo-'+i,name:names[i],position:j+1}))}]},'FICTIONAL DEMONSTRATION — January is provisional; no confirmed points.');}
+async function refresh(){
+ if(mode!=='feed')return;
+ const request=++generation;
+ try{
+ const response=await fetch('data/championship-2027.json',{cache:'no-store'});
+ if(!response.ok)throw Error('Feed unavailable');
+ const snapshot=await response.json();
+ if(mode!=='feed'||request!==generation)return;
+ if(typeof snapshot.checkedAt!=='string'||!Number.isFinite(Date.parse(snapshot.checkedAt)))throw Error('Missing source timestamp');
+ if(previous&&Date.parse(snapshot.checkedAt)<Date.parse(previous.checkedAt))throw Error('Older snapshot');
+ render(snapshot,'Development feed · source checked '+new Date(snapshot.checkedAt).toLocaleString('en-GB',{timeZone:'Europe/London'})+' UK time · scoring not approved');
+ previous=snapshot;
+ }catch(e){if(mode!=='feed'||request!==generation)return;
+ render(previous||empty,previous?'Data feed unavailable. Showing last valid snapshot; results may be stale.':'Official championship data feed not connected. No official points available.');}
+}
+el('demo').addEventListener('click',()=>{reversed=false;demo();});
+el('swap').addEventListener('click',()=>{reversed=!reversed;demo();});
+el('real').addEventListener('click',()=>{mode='feed';el('swap').hidden=true;refresh();});
+render(empty,'Official season starts 1 January 2027. No official points are published by this preview.');
+refresh();setInterval(refresh,60000);
+</script>
+</body>
+</html>
