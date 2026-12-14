@@ -37,7 +37,7 @@
 <p id="status" class="champ-status" role="status" aria-live="polite">Official season starts 1 January 2027. No official points are published by this preview.</p>
 <div class="champ-scroll" tabindex="0" role="region" aria-label="Championship table; scroll horizontally for monthly results">
 <table class="champ-table"><thead><tr><th scope="col">Pos</th><th scope="col">Driver</th><th scope="col">Projected</th><th scope="col">Confirmed</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th><th scope="col">Dropped</th></tr></thead><tbody id="rows"></tbody></table>
-</div><p class="champ-note">* Provisional round. Crossed-out points are outside the current best ten. A dash means no result. Monthly points: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1 for ABC positions 1–10; 11th onwards score zero. Tied totals share a preview position pending official tie-break rules.</p>
+</div><p class="champ-note">* Provisional round. Crossed-out points are outside the current best ten. A dash means no result; CXL means the competition was cancelled. Monthly points: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1 for ABC positions 1–10; 11th onwards score zero. Equal points are resolved by all-round finishing-position countback, then earliest best finish; identical records share a position.</p>
 </section></div></main>
 <script type="module">
 import {championship,championshipPoints} from './championship-model.js';
@@ -45,14 +45,14 @@ const el=id=>document.getElementById(id);
 let mode='feed', reversed=false, generation=0, previous=null;
 const empty={season:2027,rounds:[]};
 function render(snapshot,message){
- const {rows,finalised}=championship(snapshot,championshipPoints);
- el('rounds').textContent=finalised+' / 12';el('drivers').textContent=rows.length;
+ const {rows,finalised,cancelled}=championship(snapshot,championshipPoints);
+ el('rounds').textContent=finalised+' / 12'+(cancelled?' · '+cancelled+' cancelled':'');el('drivers').textContent=rows.length;
  const body=el('rows');body.replaceChildren();
  const cell=(tr,text,cls,title)=>{const td=document.createElement('td');td.textContent=text;if(cls)td.className=cls;if(title)td.title=title;tr.append(td);return td;};
  if(!rows.length){const tr=document.createElement('tr');const td=cell(tr,'No championship results available.');td.colSpan=17;body.append(tr);}
  for(const r of rows){const tr=document.createElement('tr');cell(tr,r.rank);cell(tr,r.name);cell(tr,r.projected,'champ-projected');cell(tr,r.confirmed,'champ-final');
  for(let m=1;m<=12;m++){const result=r.rounds.find(x=>x.month===m);const dropped=r.discardedMonths.includes(m);
- cell(tr,result?result.score+(result.status==='provisional'?'*':''):'—',result?[dropped?'champ-dropped':'',result.status==='provisional'?'champ-open':''].join(' '):'',result?(dropped?'Discarded; ':'')+result.status+' · P'+result.position:'No result');}
+ cell(tr,result?result.score+(result.status==='provisional'?'*':''):(snapshot.rounds.some(x=>x.month===m&&x.status==='cancelled')?'CXL':'—'),result?[dropped?'champ-dropped':'',result.status==='provisional'?'champ-open':''].join(' '):'',result?(dropped?'Discarded; ':'')+result.status+' · P'+result.position:'No result');}
  cell(tr,r.discarded);body.append(tr);}
  el('status').textContent=message;
 }
