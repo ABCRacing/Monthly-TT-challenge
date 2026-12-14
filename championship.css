@@ -44,3 +44,21 @@
 .champ-cta:hover{filter:brightness(1.1)}
 @media(max-width:900px){.champ-podium{grid-template-columns:1fr}.champ-rules-grid{grid-template-columns:1fr}.champ-podium-card{padding:12px 16px}}
 @media(max-width:640px){.champ-year{display:none}.champ-hero{min-height:250px}.champ-content{gap:15px}.champ-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.champ-stats .stat{padding:12px 9px}.champ-stats .stat-label{font-size:9px;overflow-wrap:anywhere}.champ-stats .stat-note{font-size:10px}.champ-stats .stat-value{font-size:1.4rem}.champ-callout{align-items:flex-start;flex-direction:column}.champ-podium{gap:7px}}
+
+/* Keep wide standings inside their own scrollport, never the page. */
+body[data-page="championship"] .page-main{width:100%;min-width:0}
+body[data-page="championship"] .champ-content{width:100%;grid-template-columns:minmax(0,1fr);min-width:0}
+.champ-content > *, .champ-rules-grid > *, .champ-panel, .champ-table-wrap{min-width:0;max-width:100%}
+.champ-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){
+  .champ-stats .stat:last-child{grid-column:auto}
+  .champ-panel .panel-heading{align-items:flex-start}
+  .champ-table{min-width:1050px}
+  .champ-table .champ-driver{position:static;box-shadow:none}
+  .champ-launch,.champ-demo{white-space:normal;max-width:100%;line-height:1.4}
+}
+@media(max-width:520px){
+  body[data-page="championship"] .nav-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;width:100%;min-width:0}
+  body[data-page="championship"] .nav-links .nav-link{grid-column:span 2;min-width:0;white-space:normal}
+  body[data-page="championship"] .nav-links .nav-link:nth-last-child(-n+2){grid-column:span 3}
+}
