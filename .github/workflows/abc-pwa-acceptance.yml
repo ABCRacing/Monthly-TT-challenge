@@ -1,11 +1,11 @@
-name: ABC-070 isolated PWA acceptance
+name: ABC-070 live PWA verification
 on:
   push:
     branches: [test/abc-racing-pwa-phase1-acceptance]
 permissions:
   contents: read
 jobs:
-  browser-acceptance:
+  live-verification:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -16,10 +16,12 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Verify candidate in Chromium without production access
+      - name: Verify published manifest is the approved revision
         run: |
-          mkdir -p /tmp/abc-pwa-test
-          ln -s "$GITHUB_WORKSPACE" /tmp/abc-pwa-test/Monthly-TT-challenge
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/abc-pwa-test >/tmp/abc-pwa-http.log 2>&1 &
-          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/Monthly-TT-challenge/ >/dev/null && break; sleep 1; done
-          node .github/abc-pwa-acceptance.cjs
+          for attempt in $(seq 1 30); do
+            if curl -fsS --max-time 10 https://abcracing.github.io/Monthly-TT-challenge/manifest.webmanifest -o /tmp/abc-live-manifest && cmp -s /tmp/abc-live-manifest manifest.webmanifest; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Read-only live browser and exact static asset verification
+        run: node .github/abc-pwa-acceptance.cjs

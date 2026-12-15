@@ -1,7 +1,16 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const root = 'http://127.0.0.1:8765/Monthly-TT-challenge/';
+const root = 'https://abcracing.github.io/Monthly-TT-challenge/';
+const fs=require('node:fs');
+const crypto=require('node:crypto');
 (async () => {
+  for(const path of ['manifest.webmanifest','assets/app-icon-180.png','assets/app-icon-192.png','assets/app-icon-512.png','assets/app-icon-maskable.png']){
+    const response=await fetch(root+path,{cache:'no-store'});
+    assert.equal(response.status,200);
+    const live=Buffer.from(await response.arrayBuffer()),expected=fs.readFileSync(path);
+    assert.equal(crypto.createHash('sha256').update(live).digest('hex'),crypto.createHash('sha256').update(expected).digest('hex'));
+    console.log('PASS live exact asset '+path);
+  }
   const browser = await chromium.launch({headless:true});
   try {
     for (const viewport of [{width:1440,height:900},{width:393,height:852},{width:360,height:800}]) {
@@ -32,7 +41,7 @@ const root = 'http://127.0.0.1:8765/Monthly-TT-challenge/';
         assert.equal(r.status(),200);assert.ok(await page.locator('nav').count());assert.ok(await page.locator('main').count());
         if(path!=='whats-new.html') assert.equal(await page.locator('link[rel=manifest]').count(),1);
       }
-      console.log('PASS browser acceptance '+JSON.stringify(viewport));await page.close();
+      console.log('PASS live browser acceptance '+JSON.stringify(viewport));await page.close();
     }
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
