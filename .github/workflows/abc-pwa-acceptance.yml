@@ -19,4 +19,5 @@ jobs:
           mkdir -p /tmp/abc-pwa-test
           ln -s "$GITHUB_WORKSPACE" /tmp/abc-pwa-test/Monthly-TT-challenge
           python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/abc-pwa-test >/tmp/abc-pwa-http.log 2>&1 &
+          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/Monthly-TT-challenge/ >/dev/null && break; sleep 1; done
           node .github/abc-pwa-acceptance.cjs
