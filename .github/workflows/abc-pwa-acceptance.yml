@@ -1,11 +1,11 @@
-name: ABC-070 live PWA verification
+name: ABC-070 live WebKit compatibility
 on:
   push:
     branches: [test/abc-racing-pwa-phase1-acceptance]
 permissions:
   contents: read
 jobs:
-  live-verification:
+  webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -15,13 +15,6 @@ jobs:
       - name: Install pinned browser test dependency
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
-          npx playwright install --with-deps chromium
-      - name: Verify published manifest is the approved revision
-        run: |
-          for attempt in $(seq 1 30); do
-            if curl -fsS --max-time 10 https://abcracing.github.io/Monthly-TT-challenge/manifest.webmanifest -o /tmp/abc-live-manifest && cmp -s /tmp/abc-live-manifest manifest.webmanifest; then exit 0; fi
-            sleep 5
-          done
-          exit 1
-      - name: Read-only live browser and exact static asset verification
-        run: node .github/abc-pwa-acceptance.cjs
+          npx playwright install --with-deps webkit
+      - name: Read-only live WebKit compatibility
+        run: node .github/abc-pwa-webkit.cjs
