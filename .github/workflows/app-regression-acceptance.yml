@@ -1,21 +1,19 @@
-name: APP-D001-D002 isolated acceptance
+name: APP-D001-D002 live publication readback
 on:
   push:
     branches: [test/app-d001-d002-acceptance]
 permissions:
   contents: read
 jobs:
-  test:
+  live:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Install pinned test browser
-        run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
-      - name: Verify exact candidate, navigation and installation
-        run: node .github/app-regression-acceptance.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node .github/app-regression-live.cjs
