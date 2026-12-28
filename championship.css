@@ -2,7 +2,7 @@
 .champ-hero{min-height:320px;border-bottom:1px solid var(--line)}
 .champ-hero-content{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .champ-hero h1{font-size:clamp(1.8rem,4.2vw,3.35rem);max-width:19ch}
-.champ-launch,.champ-demo{display:inline-flex;align-items:center;gap:9px;border:1px solid #2be0d355;background:#0c2630;color:var(--accent);padding:9px 13px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.09em}
+.champ-launch,.champ-demo{display:inline-flex;align-items:center;gap:9px;border:1px solid #00f9fc55;background:#0c2630;color:var(--accent);padding:9px 13px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.09em}
 .champ-year{font:800 clamp(3rem,8vw,7rem)/.9 var(--font-timing);letter-spacing:-.06em;color:var(--text);text-align:right;text-shadow:0 6px 24px #0008}
 .champ-year span{display:block;margin-top:13px;font:700 12px var(--font-body);letter-spacing:.28em;color:var(--accent)}
 .champ-content{display:grid;gap:22px}.champ-stats{margin:0}.champ-stats .stat{border-top:2px solid var(--accent)}
@@ -37,7 +37,7 @@
 .champ-score-table thead th{color:var(--muted);font-size:11px;text-transform:uppercase}
 .champ-score-table td{position:relative;text-align:right;min-width:95px;width:66%;isolation:isolate}
 .champ-score-table td strong{position:relative;color:var(--text)}
-.champ-score-bar{position:absolute;z-index:-1;left:4px;top:5px;bottom:5px;width:calc(var(--score)*.78);border-radius:4px;background:#2be0d328;border-left:2px solid var(--accent)}
+.champ-score-bar{position:absolute;z-index:-1;left:4px;top:5px;bottom:5px;width:calc(var(--score)*.78);border-radius:4px;background:#00f9fc28;border-left:2px solid var(--accent)}
 .champ-score-table tbody tr:first-child .champ-score-bar{background:#e7bf6730;border-color:var(--gold)}
 .champ-callout{display:flex;justify-content:space-between;align-items:center;gap:20px}.champ-callout p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
 .champ-cta{display:inline-flex;gap:12px;align-items:center;white-space:nowrap;background:var(--accent);color:var(--bg);font-weight:800;text-decoration:none;padding:12px 18px;border-radius:8px}
