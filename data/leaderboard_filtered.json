@@ -16,7 +16,23 @@
     "PBWarning": ""
   },
   {
-    "Position": "11",
+    "Position": "10",
+    "Name": "Chris Rees",
+    "SteamID": "76561197971749679",
+    "LapTime": "1:45.507",
+    "Sector1": "30.443",
+    "Sector2": "37.876",
+    "Sector3": "37.188",
+    "Gap": "+2.629",
+    "Car": "Porsche 911 GT3 Cup 4.0",
+    "Date": "27-01-01 14:26",
+    "Flags": "W|+|C",
+    "PBSetDuringChallenge": true,
+    "PBStatus": "PB set during this Monthly TT",
+    "PBWarning": ""
+  },
+  {
+    "Position": "12",
     "Name": "Ieuan Rees",
     "SteamID": "76561198207011993",
     "LapTime": "1:45.985",
