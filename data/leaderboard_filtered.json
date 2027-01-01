@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "Position": "9",
+    "Name": "Granpa1960",
+    "SteamID": "76561198407233561",
+    "LapTime": "1:45.386",
+    "Sector1": "30.019",
+    "Sector2": "38.040",
+    "Sector3": "37.327",
+    "Gap": "+2.508",
+    "Car": "Porsche 911 GT3 Cup 4.0",
+    "Date": "27-01-01 00:47",
+    "Flags": "W|+|C",
+    "PBSetDuringChallenge": true,
+    "PBStatus": "PB set during this Monthly TT",
+    "PBWarning": ""
+  }
+]
