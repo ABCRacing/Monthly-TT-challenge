@@ -253,3 +253,47 @@ body[data-page="current"] .stats { grid-template-columns:repeat(4,minmax(0,1fr))
   body[data-page="current"] .page-hero::after { display: block; position: relative; inset: auto; z-index: 0; order: -1; flex: none; width: 210px; height: 180px; margin: 18px auto 0; background-position: center; }
   body[data-page="current"] .hero-content { padding-top: 16px; }
 }
+
+/* Current challenge only: equal visual weight for the authoritative track/car. */
+body[data-page="current"] #challenge-track {
+  color: var(--text); font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  line-height: 1.25; font-weight: 800; overflow-wrap: anywhere;
+}
+body[data-page="current"] .challenge-details {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px; margin: 18px 0 8px;
+}
+body[data-page="current"] .challenge-detail {
+  min-width: 0; padding: 13px 16px; border: 1px solid #41536a;
+  border-top: 2px solid var(--brand-purple); border-radius: 10px;
+  background: #142234e8;
+}
+body[data-page="current"] .challenge-detail dt {
+  color: var(--accent); font-size: 11px; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px;
+}
+body[data-page="current"] .challenge-detail dd { margin: 0; min-width: 0; }
+body[data-page="current"] .challenge-detail .hero-challenge {
+  color: var(--text); font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 800; line-height: 1.25; margin: 0; overflow-wrap: anywhere;
+}
+body[data-page="current"] .challenge-layout,
+body[data-page="current"] .challenge-detail .hero-category {
+  color: #c5d5e3; font-size: 12px; line-height: 1.5;
+  font-weight: 600; margin: 6px 0 0; overflow-wrap: anywhere;
+}
+body[data-page="current"] .challenge-game {
+  color: #c5d5e3; font-size: 12px; margin: 8px 0 0;
+}
+@media(max-width: 640px) {
+  body[data-page="current"] .challenge-details { grid-template-columns: 1fr; gap: 8px; }
+  body[data-page="current"] .challenge-detail { padding: 11px 14px; }
+}
+/* Readable labelled fallback if JavaScript is blocked; enhanced DOM has real dt labels. */
+body[data-page="current"] .hero-content > #challenge-car::before,
+body[data-page="current"] .hero-content > #challenge-track::before {
+  display: block; color: var(--accent); font-size: 11px; font-weight: 800;
+  letter-spacing: .12em; margin-bottom: 5px;
+}
+body[data-page="current"] .hero-content > #challenge-car::before { content: "CAR"; }
+body[data-page="current"] .hero-content > #challenge-track::before { content: "TRACK"; }
